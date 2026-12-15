@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-obsidian: #0B0C10;
+  --color-marble-dark: #12141C;
+  --color-slate-card: #171A24;
+  --color-gold: #D4AF37;
+  --color-gold-bright: #F5D061;
+  --color-marble-white: #F8F9FA;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0B0C10;
+    color: #F8F9FA;
+  }
+
+  h1, h2, h3, .font-classical {
+    font-family: var(--font-serif);
+  }
+}
+
+@keyframes floatParticle {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-7px) scale(1.18);
+    opacity: 0.95;
+  }
+}
+
+@keyframes slowOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes twinkleStar {
+  0%, 100% {
+    opacity: 0.38;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes flutterWing {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(0.92, 1.04) rotate(2deg);
+  }
+}
+
+@keyframes charmSway {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes equalizerBar {
+  0%, 100% {
+    transform: scaleY(0.55);
+  }
+  50% {
+    transform: scaleY(1.12);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes strokeDraw {
+  0% {
+    stroke-dashoffset: 180;
+    opacity: 0.45;
+  }
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -180;
+    opacity: 0.55;
+  }
+}
+
+@keyframes symbolPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 2px rgba(245, 208, 97, 0.25));
+  }
+  50% {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 7px rgba(245, 208, 97, 0.65));
+  }
+}
+
+@keyframes runeFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(1.5deg);
+  }
+}
+
+.animate-float-particle {
+  animation: floatParticle 4.2s ease-in-out infinite;
+}
+
+.animate-slow-orbit {
+  animation: slowOrbit 36s linear infinite;
+}
+
+.animate-twinkle {
+  animation: twinkleStar 3s ease-in-out infinite;
+}
+
+.animate-flutter {
+  animation: flutterWing 2.8s ease-in-out infinite;
+}
+
+.animate-charm-sway {
+  animation: charmSway 3.4s ease-in-out infinite;
+}
+
+.animate-equalizer {
+  animation: equalizerBar 1.4s ease-in-out infinite;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 3.6s ease-in-out infinite;
+}
+
+.animate-stroke-draw {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 0;
+  animation: strokeDraw 5.2s ease-in-out infinite;
+}
+
+.animate-symbol-pulse {
+  animation: symbolPulse 3.2s ease-in-out infinite;
+}
+
+.animate-rune-float {
+  animation: runeFloat 3.8s ease-in-out infinite;
+}
+
+.marble-veins {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 15%, rgba(212, 175, 55, 0.06), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 85% 20%, rgba(59, 130, 246, 0.05), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 50% 85%, rgba(190, 18, 60, 0.04), transparent 60%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.015) 0%, transparent 40%, rgba(212, 175, 55, 0.02) 65%, transparent 100%);
+}
+
+.fluted-columns-bg {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(248, 249, 250, 0.015) 0px,
+    rgba(248, 249, 250, 0.015) 1px,
+    transparent 1px,
+    transparent 28px,
+    rgba(212, 175, 55, 0.015) 28px,
+    rgba(212, 175, 55, 0.015) 29px,
+    transparent 29px,
+    transparent 56px
+  );
+}
+
+@property --alloy-conic-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --alloy-sheen-pos {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: -30%;
+}
+
+@property --alloy-spec-x {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
+@property --alloy-spec-y {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 35%;
+}
+
+@property --alloy-rim-glow {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0.68;
+}
+
+@keyframes alloyConicOrbit {
+  0% {
+    --alloy-conic-angle: 0deg;
+  }
+  100% {
+    --alloy-conic-angle: 360deg;
+  }
+}
+
+@keyframes alloySpecularSweep {
+  0% {
+    --alloy-sheen-pos: -40%;
+  }
+  50% {
+    --alloy-sheen-pos: 140%;
+  }
+  100% {
+    --alloy-sheen-pos: 140%;
+  }
+}
+
+@keyframes alloyRimPulse {
+  0%, 100% {
+    --alloy-rim-glow: 0.52;
+  }
+  50% {
+    --alloy-rim-glow: 0.92;
+  }
+}
+
+.pbr-conic-bevel {
+  animation: alloyConicOrbit 9s linear infinite;
+}
+
+.pbr-border-sheen {
+  animation: alloyConicOrbit 12s linear infinite, alloyRimPulse 4.2s ease-in-out infinite;
+}
+
+.pbr-bubble-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(245, 208, 97, 0.14) 24%,
+    transparent 52%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-particle,
+  .animate-slow-orbit,
+  .animate-twinkle,
+  .animate-flutter,
+  .animate-charm-sway,
+  .animate-equalizer,
+  .animate-gentle-float,
+  .animate-stroke-draw,
+  .animate-symbol-pulse,
+  .animate-rune-float,
+  .pbr-conic-bevel,
+  .pbr-border-sheen {
+    animation: none;
+  }
+}
+

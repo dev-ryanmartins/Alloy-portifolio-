@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <script>
+      // Defensive shim: ensure fetch has a setter on Window.prototype and window so extensions never throw
+      (function () {
+        try {
+          var realFetch = window.fetch;
+          var fetchHolder = realFetch;
+          function getF() {
+            return fetchHolder || realFetch;
+          }
+          function setF(v) {
+            fetchHolder = v;
+          }
+
+          if (typeof Window !== 'undefined' && Window.prototype) {
+            try {
+              Object.defineProperty(Window.prototype, 'fetch', {
+                get: getF,
+                set: setF,
+                configurable: true,
+                enumerable: true,
+              });
+            } catch (e1) {}
+          }
+
+          try {
+            Object.defineProperty(window, 'fetch', {
+              get: getF,
+              set: setF,
+              configurable: true,
+              enumerable: true,
+            });
+          } catch (e2) {}
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alloy — Portfólio Digital · Molduras, Balões, Banners &amp; Figurinhas</title>
+    <meta
+      name="description"
+      content="Portfólio de Alloy (Aloy), artista digital especializado em molduras de avatar, balões de chat, figurinhas e banners de comunidade."
+    />
+    <meta property="og:title" content="Alloy — Portfólio de Arte Digital" />
+    <meta
+      property="og:description"
+      content="Molduras de avatar, balões de chat, figurinhas e banners comunitários com estética greco-romana imperial."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#0B0C10] text-[#F8F9FA] antialiased selection:bg-[#D4AF37]/30 selection:text-[#F5D061]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

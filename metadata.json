@@ -1,0 +1,6 @@
+{
+  "name": "Alloy — Portfólio de Arte Digital",
+  "description": "Portfólio de Alloy (Aloy): molduras de perfil, balões de chat, figurinhas e banners de comunidade com estética imperial greco-romana e estilo app store.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
